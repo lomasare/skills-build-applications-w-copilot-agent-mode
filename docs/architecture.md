@@ -28,9 +28,9 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 
 ## Implementation decisions
 
-- Presentation tier: Keep API calls in the shared frontend client and rendering/state in the capability components. Use relative `/api` paths, and expose loading, success, empty, and accessible error states on each route.
-- Logic tier: Keep Express routes thin; put request validation and capability behavior in the service layer. Return deliberate 4xx responses for invalid input or missing users rather than leaking database cast errors or returning placeholder data.
-- Data tier: Use Mongoose schemas to enforce required fields and relationships. Seed representative users, teams, activities, and workouts using stable keys and upserts so reruns are idempotent and preserve unrelated records.
+- Presentation tier decision: Keep API calls in the shared frontend client and rendering/state in the capability components. Use relative `/api` paths, and expose loading, success, empty, and accessible error states on each route.
+- Logic tier decision: Keep Express routes thin; put request validation and capability behavior in the service layer. Return deliberate 4xx responses for invalid input or missing users rather than leaking database cast errors or returning placeholder data.
+- Data tier decision: Use Mongoose schemas to enforce required fields and relationships. Seed representative users, teams, activities, and workouts using stable keys and upserts so reruns are idempotent and preserve unrelated records.
 - Activity tracking approach: Validate the request fields and well-formed IDs, confirm the referenced user and team exist, then persist their references, type, minutes, computed points (one point per minute), and creation time.
 - Team management approach: Require a name, preserve the submitted name and mascot, and use an empty members array when none is supplied. List the stored team data without dropping member references.
 - Leaderboard approach: Sum activity points by team, order teams by total descending, and return each team name, total, and 1-based rank.
