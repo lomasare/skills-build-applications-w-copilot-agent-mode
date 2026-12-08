@@ -72,7 +72,7 @@ export async function createTeam(_input: unknown) {
     if (typeof member !== 'string' || !mongoose.Types.ObjectId.isValid(member)) {
       throw Object.assign(new Error('Team contains an invalid member reference'), { status: 400 });
     }
-    return member;
+    return new mongoose.Types.ObjectId(member).toHexString();
   });
 
   if (memberIds.length > 0) {
