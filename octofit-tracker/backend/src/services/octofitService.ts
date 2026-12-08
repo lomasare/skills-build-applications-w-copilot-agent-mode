@@ -59,6 +59,9 @@ export async function createTeam(_input: unknown) {
   if (typeof name !== 'string' || name.trim().length === 0) {
     throw Object.assign(new Error('Team name is required'), { status: 400 });
   }
+  if (typeof mascot !== 'string' || mascot.trim().length === 0) {
+    throw Object.assign(new Error('Team mascot is required'), { status: 400 });
+  }
 
   const rawMembers = input.members === undefined ? [] : input.members;
   if (!Array.isArray(rawMembers)) {
