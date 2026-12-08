@@ -122,7 +122,7 @@ export async function suggestWorkouts(userEmail: string) {
   }
 
   const normalizedEmail = userEmail.trim().toLowerCase();
-  const user = await User.findOne({ email: normalizedEmail }).lean();
+  const user = await User.findOne({ email: normalizedEmail }).collation({ locale: 'en', strength: 2 }).lean();
   if (!user) {
     throw Object.assign(new Error('User not found'), { status: 404 });
   }
