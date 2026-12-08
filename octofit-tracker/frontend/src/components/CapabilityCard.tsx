@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react';
-import { getJson } from '../api/client.js';
 
 type Props = {
   title: string;
   description: string;
-  endpoint: string;
+  loadData: () => Promise<Record<string, unknown>>;
   dataKey: string;
   emptyMessage: string;
 };
@@ -17,14 +16,14 @@ function formatValue(value: unknown): string {
   return value == null ? '' : String(value);
 }
 
-export function CapabilityCard({ title, description, endpoint, dataKey, emptyMessage }: Props) {
+export function CapabilityCard({ title, description, loadData, dataKey, emptyMessage }: Props) {
   const [items, setItems] = useState<Record<string, unknown>[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
-    getJson<Record<string, unknown>>(endpoint)
+    loadData()
       .then((response) => {
         const data = response[dataKey];
         if (!Array.isArray(data) || !data.every((item) => typeof item === 'object' && item !== null && !Array.isArray(item))) {
@@ -42,7 +41,7 @@ export function CapabilityCard({ title, description, endpoint, dataKey, emptyMes
     return () => {
       active = false;
     };
-  }, [dataKey, endpoint]);
+  }, [dataKey, loadData]);
 
   return <section className="card h-100"><div className="card-body"><h2 className="h4">{title}</h2><p>{description}</p>
     {loading ? <p role="status">Loading {title.toLowerCase()}...</p>
